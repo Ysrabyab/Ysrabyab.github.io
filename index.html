@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baybars Yardım — Elektronik, Gömülü Sistemler ve Yazılım Portföyü</title>
+<meta name="description" content="Baybars Yardım'ın mühendislik portföyü: ESP32 tabanlı gömülü sistem projeleri, açık kaynak Arduino kütüphanesi, Python geliştirme, elektronik devre ve PCB tasarımı, İHA sistemleri araştırması.">
+<meta name="author" content="Baybars Yardım">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a101c">
+<link rel="canonical" href="https://ysrabyab.github.io/">
+<link rel="alternate" hreflang="tr" href="https://ysrabyab.github.io/">
+<link rel="alternate" hreflang="en" href="https://ysrabyab.github.io/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://ysrabyab.github.io/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<link rel="apple-touch-icon" href="assets/icons/favicon.svg">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Baybars Yardım">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Baybars Yardım — Elektronik, Gömülü Sistemler ve Yazılım Portföyü">
+<meta property="og:description" content="Mühendislik fikirlerini çalışan sistemlere dönüştürmek. ESP32, Arduino, Python, elektronik devre tasarımı ve İHA sistemleri üzerine projeler.">
+<meta property="og:url" content="https://ysrabyab.github.io/">
+<meta property="og:image" content="https://ysrabyab.github.io/assets/images/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Baybars Yardım — mühendislik portföyü kapak görseli">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Baybars Yardım — Elektronik, Gömülü Sistemler ve Yazılım Portföyü">
+<meta name="twitter:description" content="Mühendislik fikirlerini çalışan sistemlere dönüştürmek. ESP32, Arduino, Python ve İHA sistemleri üzerine projeler.">
+<meta name="twitter:image" content="https://ysrabyab.github.io/assets/images/og-cover.png">
+
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#hero" data-i18n="a11y.skip">İçeriğe geç</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#hero">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32" focusable="false">
+          <rect x="1" y="1" width="30" height="30" rx="7" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55"/>
+          <path d="M9 9h5.5a3.5 3.5 0 0 1 0 7H9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M9 16h6.2a3.5 3.5 0 0 1 0 7H9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M20.5 22.5 25 16l-3-4.5" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".75"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>Baybars Yardım</strong>
+        <small data-i18n="brand.role">Elektronik · Gömülü Sistemler · Yazılım</small>
+      </span>
+    </a>
+
+    <nav class="nav" id="primaryNav" aria-label="Ana menü" data-i18n-aria="nav.aria">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="#hero" data-i18n="nav.home">Ana Sayfa</a></li>
+        <li><a class="nav-link" href="#about" data-i18n="nav.about">Hakkımda</a></li>
+        <li><a class="nav-link" href="#projects" data-i18n="nav.projects">Projeler</a></li>
+        <li><a class="nav-link" href="#skills" data-i18n="nav.skills">Yetkinlikler</a></li>
+        <li><a class="nav-link" href="#contact" data-i18n="nav.contact">İletişim</a></li>
+      </ul>
+      <div class="lang-switch" role="group" aria-label="Dil seçimi" data-i18n-aria="lang.aria">
+        <button type="button" class="lang-btn" data-lang="tr" aria-pressed="true" lang="tr">TR</button>
+        <span class="lang-sep" aria-hidden="true"></span>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Menüyü aç">
+      <span class="nav-toggle-label" data-i18n="nav.menu">Menü</span>
+      <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="hero">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <p class="eyebrow"><span class="eyebrow-num">01</span><span data-i18n="hero.eyebrow">Bağımsız mühendislik ve Ar-Ge</span></p>
+        <h1 class="hero-title" data-i18n="hero.title">Mühendislik Fikirlerini Çalışan Sistemlere Dönüştürmek.</h1>
+        <p class="hero-lead" data-i18n="hero.lead">Baybars Yardım — elektronik, gömülü sistemler ve yazılım geliştirme odaklı, donanım ile yazılımı birlikte ele alan projeler yürütüyorum.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#projects" data-i18n="hero.cta.projects">Projeleri incele</a>
+          <a class="btn btn--ghost" href="https://github.com/Ysrabyab" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false" fill="currentColor">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.06-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+            </svg>
+            <span data-i18n="hero.cta.github">GitHub profili</span>
+          </a>
+        </div>
+
+        <ul class="chip-list" aria-label="Kullanılan teknolojiler" data-i18n-aria="hero.chips.aria">
+          <li class="chip">ESP32</li>
+          <li class="chip">Arduino</li>
+          <li class="chip">Python</li>
+          <li class="chip">C / C++</li>
+          <li class="chip" data-i18n="chip.pcb">PCB tasarımı</li>
+        </ul>
+      </div>
+
+      <figure class="hero-figure">
+        <svg class="hero-diagram" viewBox="0 0 440 280" role="img" aria-label="Katmanlı sistem diyagramı: sensörler, mikrodenetleyici ve aktüatörler" data-i18n-aria="hero.diagram" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="heroGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+              <path d="M22 0H0V22" fill="none" stroke="currentColor" stroke-width="1" opacity=".12"/>
+            </pattern>
+            <marker id="heroArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 10 5 0 10z" fill="currentColor" opacity=".7"/>
+            </marker>
+            <style>
+              .n-box{fill:#14243c;stroke:#2c3f5e;stroke-width:1.2}
+              .n-box--core{fill:#172a45;stroke:#e2b03c;stroke-width:1.4}
+              .n-t{fill:#e8eef7;font:600 12px/1 ui-monospace,Consolas,monospace}
+              .n-s{fill:#8b9ab0;font:400 9.5px/1 ui-monospace,Consolas,monospace}
+              .n-l{fill:#8b9ab0;font:400 9px/1 ui-monospace,Consolas,monospace}
+              .n-a{stroke:#e2b03c;stroke-width:1.3;fill:none;opacity:.85}
+              .n-d{stroke:#4a5f80;stroke-width:1.2;fill:none}
+            </style>
+          </defs>
+
+          <rect x="0" y="0" width="440" height="280" fill="url(#heroGrid)"/>
+
+          <rect class="n-box" x="16" y="42" width="112" height="46" rx="7"/>
+          <text class="n-t" x="30" y="64" data-i18n="diagram.sensors">Sensörler</text>
+          <text class="n-s" x="30" y="78" data-i18n="diagram.sensorsSub">giriş / ölçüm</text>
+
+          <rect class="n-box" x="16" y="118" width="112" height="46" rx="7"/>
+          <text class="n-t" x="30" y="140" data-i18n="diagram.io">Arayüzler</text>
+          <text class="n-s" x="30" y="154" data-i18n="diagram.ioSub">I²C · SPI · UART</text>
+
+          <rect class="n-box--core" x="164" y="80" width="112" height="70" rx="7"/>
+          <text class="n-t" x="178" y="105" data-i18n="diagram.mcu">ESP32</text>
+          <text class="n-s" x="178" y="121" data-i18n="diagram.mcuSub">mikrodenetleyici</text>
+          <text class="n-l" x="178" y="140" data-i18n="diagram.mcuNote">kontrol mantığı</text>
+
+          <rect class="n-box" x="312" y="42" width="112" height="46" rx="7"/>
+          <text class="n-t" x="326" y="64" data-i18n="diagram.actuators">Aktüatörler</text>
+          <text class="n-s" x="326" y="78" data-i18n="diagram.actuatorsSub">çıkış / hareket</text>
+
+          <rect class="n-box" x="312" y="118" width="112" height="46" rx="7"/>
+          <text class="n-t" x="326" y="140" data-i18n="diagram.drivers">Sürücüler</text>
+          <text class="n-s" x="326" y="154" data-i18n="diagram.driversSub">servo · röle · PWM</text>
+
+          <rect class="n-box" x="164" y="204" width="112" height="46" rx="7"/>
+          <text class="n-t" x="178" y="226" data-i18n="diagram.host">Python · PC</text>
+          <text class="n-s" x="178" y="240" data-i18n="diagram.hostSub">veri / kontrol</text>
+
+          <path class="n-a" d="M128 65h20c8 0 8 0 8 8v7c0 6 0 6 8 6" marker-end="url(#heroArrow)"/>
+          <path class="n-a" d="M128 141h20c8 0 8 0 8-7v-6c0-6 0-6 8-6" marker-end="url(#heroArrow)"/>
+          <path class="n-a" d="M276 100h20c8 0 8-9 8-16v-8c0-6 0-6 8-6" marker-end="url(#heroArrow)"/>
+          <path class="n-a" d="M276 130h20c8 0 8 7 8 14v3c0 6 0 6 8 6" marker-end="url(#heroArrow)"/>
+          <path class="n-d" d="M220 150v54" marker-end="url(#heroArrow)"/>
+          <path class="n-d" d="M220 204V158" marker-end="url(#heroArrow)"/>
+        </svg>
+        <figcaption class="hero-caption" data-i18n="hero.caption">Sensörden aktüatöre uzanan katmanlı bir yaklaşım: donanım, gömülü yazılım ve üst seviye kontrol.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="section" id="about">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow"><span class="eyebrow-num">02</span><span data-i18n="about.eyebrow">Hakkımda</span></p>
+        <h2 class="section-title" data-i18n="about.title">Donanım ve yazılımı birlikte ele alan bir mühendislik yaklaşımı</h2>
+      </header>
+
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p data-i18n="about.p1">Elektronik ve elektrik mühendisliği konularına ilgi duyuyorum; çalışmalarım ağırlıklı olarak gömülü sistem geliştirme, mikrodenetleyici tabanlı projeler ve Python programlama üzerine yoğunlaşıyor. Bir problemi ele alırken devre tarafındaki kararlarla yazılım tarafındaki kararları aynı bütünün parçaları olarak değerlendiriyorum.</p>
+          <p data-i18n="about.p2">Projelerimi kendi araştırma ve geliştirme sürecim içinde yürütüyorum: donanım prototipleri kuruyor, gömülü yazılımı yazıyor ve sistemin sahada nasıl davrandığını test ederek ilerliyorum. Bazı projeler prototip ve geliştirme aşamasında; yalnızca yayına hazır olan çalışmaları tamamlanmış olarak sunuyorum.</p>
+
+          <ul class="focus-list">
+            <li class="focus-item">
+              <span class="focus-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>
+              </span>
+              <span data-i18n="about.f1">Elektronik ve elektrik mühendisliği ilgi alanları</span>
+            </li>
+            <li class="focus-item">
+              <span class="focus-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg>
+              </span>
+              <span data-i18n="about.f2">Gömülü sistem geliştirme ve Python programlama</span>
+            </li>
+            <li class="focus-item">
+              <span class="focus-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
+              <span data-i18n="about.f3">Mikrodenetleyici tabanlı projeler ve donanım–yazılım entegrasyonu</span>
+            </li>
+            <li class="focus-item">
+              <span class="focus-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 19v-6M12 19V8M16 19v-9"/></svg>
+              </span>
+              <span data-i18n="about.f4">Bağımsız araştırma ve geliştirme çalışmaları</span>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="about-card reveal" aria-labelledby="aboutCardTitle">
+          <h3 class="about-card-title" id="aboutCardTitle" data-i18n="about.cardTitle">Çalışma biçimi</h3>
+          <dl class="meta-list">
+            <div class="meta-row">
+              <dt data-i18n="about.m1.k">Odak</dt>
+              <dd data-i18n="about.m1.v">Gömülü sistemler · elektronik · otomasyon</dd>
+            </div>
+            <div class="meta-row">
+              <dt data-i18n="about.m2.k">Diller</dt>
+              <dd data-i18n="about.m2.v">Python · C / C++ (Arduino ekosistemi)</dd>
+            </div>
+            <div class="meta-row">
+              <dt data-i18n="about.m3.k">Platformlar</dt>
+              <dd>ESP32 · ESP32-C3 · Arduino</dd>
+            </div>
+            <div class="meta-row">
+              <dt data-i18n="about.m4.k">Yaklaşım</dt>
+              <dd data-i18n="about.m4.v">Prototiple, ölç, geliştir, belgele</dd>
+            </div>
+          </dl>
+          <p class="about-card-note" data-i18n="about.cardNote">Bu portföy, geliştirme sürecindeki çalışmaları da şeffaf biçimde gösterir; her proje kartında mevcut durum bilgisi yer alır.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section class="section section--alt" id="projects">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow"><span class="eyebrow-num">03</span><span data-i18n="projects.eyebrow">Projeler</span></p>
+        <h2 class="section-title" data-i18n="projects.title">Geliştirdiğim sistemler ve araştırma başlıkları</h2>
+        <p class="section-lead" data-i18n="projects.lead">Aşağıdaki kartlar yayınlanmış, geliştirilmekte olan ve araştırma aşamasındaki çalışmaları içerir. Durum etiketleri her projenin gerçek durumunu gösterir.</p>
+      </header>
+
+      <div class="project-grid">
+
+        <!-- Project 1 -->
+        <article class="card project-card reveal">
+          <div class="project-media">
+            <img src="assets/images/project-esp32-lcd.svg" alt="ESP32-C3 üzerinde 1.47 inç LCD ekranın sürülmesini gösteren teknik yerleşim şeması" data-i18n-alt="p1.alt" width="640" height="360" loading="lazy" decoding="async">
+            <span class="badge badge--published" data-i18n="p1.status">Yayında</span>
+          </div>
+          <div class="project-body">
+            <p class="project-meta" data-i18n="p1.meta">Açık kaynak Arduino kütüphanesi · ESP32-C3</p>
+            <h3 class="project-title">ESP32_C3_LCD_1in47</h3>
+            <p class="project-desc" data-i18n="p1.desc">ESP32-C3 platformunda 1.47 inç LCD ekranın kullanımını kolaylaştırmayı amaçlayan, Arduino ekosistemi için hazırlanmış açık kaynak kütüphane.</p>
+            <ul class="tag-list" aria-label="Kullanılan teknolojiler" data-i18n-aria="projects.tags.aria">
+              <li class="tag">ESP32-C3</li>
+              <li class="tag">Arduino</li>
+              <li class="tag">C++</li>
+              <li class="tag">LCD</li>
+            </ul>
+            <a class="link-arrow" href="https://github.com/Ysrabyab/ESP32_C3_LCD_1in47" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="p1.link">Depoyu görüntüle</span>
+              <span class="link-arrow-icon" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="card project-card reveal">
+          <div class="project-media">
+            <img src="assets/images/project-greenhouse.svg" alt="Sera otomasyonu için sensör düğümleri ve kontrol birimini gösteren şema" data-i18n-alt="p2.alt" width="640" height="360" loading="lazy" decoding="async">
+            <span class="badge badge--dev" data-i18n="p2.status">Geliştirme / Prototip</span>
+          </div>
+          <div class="project-body">
+            <p class="project-meta" data-i18n="p2.meta">Gömülü sistemler ve otomasyon · ESP32, Python, sensörler, RFID</p>
+            <h3 class="project-title" data-i18n="p2.title">Akıllı Sera Sistemi</h3>
+            <p class="project-desc" data-i18n="p2.desc">Sera koşullarının izlenmesi ve temel otomasyon görevlerinin yürütülmesine yönelik, prototip odaklı bir akıllı sera otomasyon projesi. Sensör verisi toplama, RFID tabanlı tanımlama ve Python tarafında veri işleme üzerine çalışılıyor.</p>
+            <ul class="tag-list" aria-label="Kullanılan teknolojiler" data-i18n-aria="projects.tags.aria">
+              <li class="tag">ESP32</li>
+              <li class="tag">Python</li>
+              <li class="tag" data-i18n="tag.sensors">Sensörler</li>
+              <li class="tag">RFID</li>
+            </ul>
+            <a class="link-arrow" href="https://github.com/Ysrabyab" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="p2.link">GitHub profilinde</span>
+              <span class="link-arrow-icon" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="card project-card reveal">
+          <div class="project-media">
+            <img src="assets/images/project-rc-aircraft.svg" alt="RC uçak için kumanda, alıcı ve servo kanallarını gösteren bağlantı şeması" data-i18n-alt="p3.alt" width="640" height="360" loading="lazy" decoding="async">
+            <span class="badge badge--dev" data-i18n="p3.status">Geliştirme</span>
+          </div>
+          <div class="project-body">
+            <p class="project-meta" data-i18n="p3.meta">Elektronik ve İHA odaklı geliştirme · Arduino, nRF24L01, servo ve kumanda elektroniği</p>
+            <h3 class="project-title" data-i18n="p3.title">RC Uçak Geliştirme</h3>
+            <p class="project-desc" data-i18n="p3.desc">Uzaktan kumandalı bir uçak için kumanda–alıcı hattı, kanal yönetimi ve servo kontrol elektroniği üzerine yürütülen geliştirme çalışması.</p>
+            <ul class="tag-list" aria-label="Kullanılan teknolojiler" data-i18n-aria="projects.tags.aria">
+              <li class="tag">Arduino</li>
+              <li class="tag">nRF24L01</li>
+              <li class="tag" data-i18n="tag.servo">Servo kontrolü</li>
+              <li class="tag" data-i18n="tag.electronics">Elektronik</li>
+            </ul>
+            <a class="link-arrow" href="https://github.com/Ysrabyab" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="p3.link">GitHub profilinde</span>
+              <span class="link-arrow-icon" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="card project-card reveal">
+          <div class="project-media">
+            <img src="assets/images/project-uav-research.svg" alt="İHA araştırması için rota noktaları ve konum referanslarını gösteren koordinat şeması" data-i18n-alt="p4.alt" width="640" height="360" loading="lazy" decoding="async">
+            <span class="badge badge--research" data-i18n="p4.status">Araştırma</span>
+          </div>
+          <div class="project-body">
+            <p class="project-meta" data-i18n="p4.meta">Araştırma ve geliştirme · uçuş kontrolü, gömülü sistemler, konumlandırma, otonom sistemler</p>
+            <h3 class="project-title" data-i18n="p4.title">İHA Sistemleri Araştırması</h3>
+            <p class="project-desc" data-i18n="p4.desc">İnsansız hava araçlarında uçuş kontrolü, gömülü sistem mimarileri, konumlandırma yöntemleri ve otonom sistemler üzerine yürütülen araştırma başlıklarının derlendiği çalışma.</p>
+            <ul class="tag-list" aria-label="Kullanılan teknolojiler" data-i18n-aria="projects.tags.aria">
+              <li class="tag" data-i18n="tag.uavsys">İHA sistemleri</li>
+              <li class="tag" data-i18n="tag.flightctl">Uçuş kontrolü</li>
+              <li class="tag" data-i18n="tag.control">Kontrol sistemleri</li>
+              <li class="tag" data-i18n="tag.autonomy">Otonomi</li>
+            </ul>
+            <a class="link-arrow" href="https://github.com/Ysrabyab" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="p4.link">GitHub profilinde</span>
+              <span class="link-arrow-icon" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="projects-note reveal" data-i18n="projects.note">Geliştirme ve araştırma aşamasındaki başlıklar tamamlanmış ürün olarak sunulmaz; tamamlanan çalışmalar yayına alındıkça güncellenir.</p>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section class="section" id="skills">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow"><span class="eyebrow-num">04</span><span data-i18n="skills.eyebrow">Yetkinlikler</span></p>
+        <h2 class="section-title" data-i18n="skills.title">Teknik yetkinlikler ve gelişen ilgi alanları</h2>
+        <p class="section-lead" data-i18n="skills.lead">Etkin olarak kullandığım çalışma alanları ile üzerinde gelişmeye devam ettiğim ilgi alanları ayrı biçimde işaretlenmiştir.</p>
+      </header>
+
+      <p class="legend reveal">
+        <span class="legend-item"><span class="dot dot--core" aria-hidden="true"></span><span data-i18n="skills.legend.core">Etkin çalışma alanı</span></span>
+        <span class="legend-item"><span class="dot dot--focus" aria-hidden="true"></span><span data-i18n="skills.legend.focus">Gelişmekte olan ilgi alanı</span></span>
+      </p>
+
+      <div class="skill-grid">
+        <article class="card skill-card reveal">
+          <h3 class="skill-title" data-i18n="skills.c1">Programlama</h3>
+          <ul class="skill-list">
+            <li class="skill-item is-core"><span data-i18n="skills.python">Python</span></li>
+            <li class="skill-item is-core"><span data-i18n="skills.cpp">C / C++ (Arduino ekosistemi)</span></li>
+          </ul>
+        </article>
+
+        <article class="card skill-card reveal">
+          <h3 class="skill-title" data-i18n="skills.c2">Gömülü Sistemler</h3>
+          <ul class="skill-list">
+            <li class="skill-item is-core"><span>ESP32</span></li>
+            <li class="skill-item is-core"><span>Arduino</span></li>
+            <li class="skill-item is-core"><span data-i18n="skills.mcu">Mikrodenetleyiciler</span></li>
+            <li class="skill-item is-core"><span data-i18n="skills.sensor">Sensör entegrasyonu</span></li>
+          </ul>
+        </article>
+
+        <article class="card skill-card reveal">
+          <h3 class="skill-title" data-i18n="skills.c3">Elektronik</h3>
+          <ul class="skill-list">
+            <li class="skill-item is-core"><span data-i18n="skills.circuit">Elektronik devre tasarımı</span></li>
+            <li class="skill-item is-core"><span data-i18n="skills.pcb">PCB tasarımı</span></li>
+            <li class="skill-item is-core"><span data-i18n="skills.proto">Donanım prototipleme</span></li>
+          </ul>
+        </article>
+
+        <article class="card skill-card reveal">
+          <h3 class="skill-title" data-i18n="skills.c4">Mühendislik İlgi Alanları</h3>
+          <ul class="skill-list">
+            <li class="skill-item is-focus"><span data-i18n="skills.uav">İHA sistemleri</span></li>
+            <li class="skill-item is-focus"><span data-i18n="skills.automation">Endüstriyel otomasyon</span></li>
+            <li class="skill-item is-focus"><span data-i18n="skills.control">Kontrol sistemleri</span></li>
+            <li class="skill-item is-focus"><span data-i18n="skills.robotics">Robotik</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <p class="skills-note reveal" data-i18n="skills.note">Bu liste kullanılan araç ve konu başlıklarını gösterir; herhangi bir kurum veya sertifika beyanı içermez.</p>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="section section--alt" id="contact">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow"><span class="eyebrow-num">05</span><span data-i18n="contact.eyebrow">İletişim</span></p>
+        <h2 class="section-title" data-i18n="contact.title">Projeler, iş birlikleri ve teknik sorular</h2>
+        <p class="section-lead" data-i18n="contact.lead">Teknik konular, proje iş birlikleri veya sorular için aşağıdaki kanallardan ulaşabilirsiniz.</p>
+      </header>
+
+      <div class="contact-grid">
+        <a class="card contact-card reveal" href="https://github.com/Ysrabyab" target="_blank" rel="noopener noreferrer">
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.06-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          </span>
+          <h3 class="contact-title">GitHub</h3>
+          <p class="contact-text">github.com/Ysrabyab</p>
+          <p class="contact-note" data-i18n="contact.github.note">Açık kaynak projeler ve kaynak kodu</p>
+        </a>
+
+        <!-- PLACEHOLDER: replace with the real address before publishing (see README) -->
+        <a class="card contact-card reveal" href="mailto:email@example.com?subject=Web%20sitesi%20%C3%BCzerinden%20ileti%C5%9Fim">
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.6 6.5 8.4 6 8.4-6"/></svg>
+          </span>
+          <h3 class="contact-title" data-i18n="contact.email.title">E-posta</h3>
+          <p class="contact-text">email@example.com</p>
+          <p class="contact-note" data-i18n="contact.email.note">Yer tutucu adres — yayına almadan önce README'deki adımlarla güncelleyin.</p>
+        </a>
+
+        <!--
+          OPTIONAL: professional social links.
+          Fill in and uncomment when a real, owned profile exists. Do not invent accounts.
+
+          <a class="card contact-card reveal" href="https://www.linkedin.com/in/KULLANICI-ADINIZ" target="_blank" rel="noopener noreferrer">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.76V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21h-4V9Z"/></svg>
+            </span>
+            <h3 class="contact-title">LinkedIn</h3>
+            <p class="contact-text">KULLANICI-ADINIZ</p>
+            <p class="contact-note">Profesyonel profil</p>
+          </a>
+        -->
+
+        <div class="card contact-card contact-card--static reveal">
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg>
+          </span>
+          <h3 class="contact-title" data-i18n="contact.channels.title">Kanallar</h3>
+          <p class="contact-text" data-i18n="contact.channels.text">GitHub üzerinden iletişim</p>
+          <p class="contact-note" data-i18n="contact.channels.note">Diğer iletişim kanalları hazır olduğunda bu bölüme eklenecektir.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <strong>Baybars Yardım</strong>
+      <p data-i18n="footer.role">Elektronik · Gömülü sistemler · Yazılım geliştirme</p>
+    </div>
+    <nav class="footer-nav" aria-label="Alt bilgi menüsü" data-i18n-aria="footer.aria">
+      <a href="#about" data-i18n="nav.about">Hakkımda</a>
+      <a href="#projects" data-i18n="nav.projects">Projeler</a>
+      <a href="#skills" data-i18n="nav.skills">Yetkinlikler</a>
+      <a href="#contact" data-i18n="nav.contact">İletişim</a>
+      <a href="https://github.com/Ysrabyab/Ysrabyab.github.io" target="_blank" rel="noopener noreferrer" data-i18n="footer.repo">Kaynak kodu</a>
+    </nav>
+    <p class="footer-meta">
+      <span>© <span id="year">2026</span> Baybars Yardım</span>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <span data-i18n="footer.built">GitHub Pages üzerinde yayınlanır</span>
+    </p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Baybars Yardım",
+  "url": "https://ysrabyab.github.io/",
+  "jobTitle": "Independent Engineering Developer",
+  "description": "Electronics, embedded systems and software development focused engineering portfolio.",
+  "knowsAbout": ["Electronics", "Embedded Systems", "ESP32", "Arduino", "Python", "PCB Design", "UAV Systems"],
+  "sameAs": ["https://github.com/Ysrabyab"]
+}
+</script>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

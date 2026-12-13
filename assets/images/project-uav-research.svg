@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img">
+  <title>UAV research waypoint and position reference diagram</title>
+  <defs>
+    <pattern id="g4" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/>
+    </pattern>
+    <marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#e2b03c"/>
+    </marker>
+  </defs>
+
+  <rect width="640" height="360" fill="#0d1727"/>
+  <rect width="640" height="360" fill="url(#g4)"/>
+
+  <text x="56" y="56" fill="#e2b03c" font-family="ui-monospace,Consolas,monospace" font-size="11" letter-spacing="2">UAV SYSTEMS · RESEARCH</text>
+  <line x1="56" y1="70" x2="240" y2="70" stroke="#2c3f5e" stroke-width="1"/>
+
+  <!-- coordinate frame -->
+  <g stroke="#2c3f5e" stroke-width="1.4" fill="none">
+    <path d="M100 288h420"/>
+    <path d="M100 288V104"/>
+  </g>
+  <g fill="#8b9ab0" font-family="ui-monospace,Consolas,monospace" font-size="9.5">
+    <text x="516" y="306">position</text>
+    <text x="72" y="98">alt</text>
+  </g>
+  <g stroke="#26374f" stroke-width="1" stroke-dasharray="3 5" fill="none">
+    <path d="M160 288V120M240 288V120M320 288V120M400 288V120M480 288V120"/>
+  </g>
+
+  <!-- planned route -->
+  <path d="M120 260C190 236 210 176 280 168s110-30 170-56" fill="none" stroke="#e2b03c" stroke-width="1.7" marker-end="url(#a4)"/>
+  <g fill="#0d1727" stroke="#e2b03c" stroke-width="1.6">
+    <circle cx="120" cy="260" r="5"/>
+    <circle cx="280" cy="168" r="5"/>
+    <circle cx="394" cy="136" r="5"/>
+    <circle cx="450" cy="112" r="5"/>
+  </g>
+  <g fill="#8b9ab0" font-family="ui-monospace,Consolas,monospace" font-size="9">
+    <text x="104" y="282">WP01</text>
+    <text x="266" y="190">WP02</text>
+    <text x="382" y="158">WP03</text>
+    <text x="438" y="100">WP04</text>
+  </g>
+
+  <!-- subsystem labels -->
+  <g fill="#14243c" stroke="#2c3f5e">
+    <rect x="56" y="112" width="10" height="10" rx="2"/>
+  </g>
+  <text x="74" y="121" fill="#8b9ab0" font-family="ui-monospace,Consolas,monospace" font-size="10">flight control</text>
+  <text x="74" y="140" fill="#8b9ab0" font-family="ui-monospace,Consolas,monospace" font-size="10">embedded systems</text>
+  <text x="74" y="159" fill="#8b9ab0" font-family="ui-monospace,Consolas,monospace" font-size="10">positioning</text>
+  <text x="74" y="178" fill="#8b9ab0" font-family="ui-monospace,Consolas,monospace" font-size="10">autonomy</text>
+
+  <text x="56" y="330" fill="#8b9ab0" font-family="ui-monospace,Consolas,monospace" font-size="9.5">status: research topics — no performance claims</text>
+</svg>
